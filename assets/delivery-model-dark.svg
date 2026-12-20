@@ -1,106 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="592" viewBox="0 0 1200 592" role="img" aria-labelledby="dt dd">
-  <title id="dt">Northlift delivery model</title>
-  <desc id="dd">Sanitized Northlift delivery model. Four numbered control points — Build, Authorize, Deploy and Verify — are connected by solid arrows, each marked with a not-equal sign as a trust boundary; Verify carries a green check for the promoted path. A dashed failure path labelled 'rejected — evidence preserved' runs from Verify to a fifth control point, Recover. From Recover a dashed return path labelled 'new revision: rebuild &amp; authorize separately' leads back to Build. Trust boundaries: artifact identity is not build identity; authorization is not successful publication; deployment progress is not verified behavior; attempted rollback is not a restored, verified state.</desc>
-  <defs>
-    <pattern id="bg-grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.9" fill="#16201c"/></pattern>
-    <marker id="arrow-flow" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#34d399"/></marker>
-    <marker id="arrow-fail" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#f59e0b"/></marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">Northlift delivery-control schematic</title>
+  <desc id="desc">Five numbered control points in a delivery path: 1 Build turns a source revision into an immutable artifact; 2 Authorize makes an explicit release decision binding artifact and target; 3 Deploy applies the artifact and records desired versus observed state; 4 Verify compares observed revision and service behavior with the expected outcome; 5 Recover performs an idempotent rollback and verifies the restored state. Solid arrows show the promoted path. A dashed path from Verify to Recover is labelled rejected, evidence preserved. A dashed return path from Recover to Build is labelled new revision, rebuild and authorize separately. Each control point checks a separate invariant.</desc>
   <style>
-    text { font-family: 'Fira Sans', 'Inter', 'Liberation Sans', 'DejaVu Sans', system-ui, -apple-system, sans-serif; }
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
   </style>
-  <rect width="1200" height="592" rx="16" fill="#0b0f0e"/>
-  <rect width="1200" height="592" rx="16" fill="url(#bg-grid)" opacity="0.7"/>
-  <text x="44" y="48" font-size="29" font-weight="700" fill="#f5faf7" letter-spacing="-0.3">Northlift</text>
-  <line x1="168" y1="28" x2="168" y2="52" stroke="#2d4038" stroke-width="1.6"/>
-  <text x="184" y="48" font-size="18.5" font-weight="500" fill="#aec4ba">Delivery-Platform Case Study</text>
-  <text x="44" y="74" font-size="14" fill="#89a498">Build &#8594; Authorize &#8594; Deploy &#8594; Verify &#8594; Promote or Recover</text>
-  <rect x="846" y="24" width="310" height="40" rx="10" fill="#101715" stroke="#25342e" stroke-width="1.1"/>
-  <line x1="866" y1="44" x2="888" y2="44" stroke="#34d399" stroke-width="2.4"/>
-  <text x="896" y="48" font-size="12.2" font-weight="600" fill="#e2f0e9">promoted path</text>
-  <line x1="994" y1="44" x2="1016" y2="44" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 3"/>
-  <text x="1024" y="48" font-size="12.2" font-weight="600" fill="#e2f0e9">failure &amp; recovery</text>
-<g class="stage">
-  <rect x="44" y="148" width="242" height="150" rx="15" fill="#111715" stroke="#25342e" stroke-width="1.3"/>
-  <rect x="98" y="134" width="134" height="28" rx="8" fill="#0f1614" stroke="#25342e" stroke-width="1.15"/>
-  <text x="165" y="153" text-anchor="middle" font-size="14.5" font-weight="700" fill="#d8eae1" letter-spacing="0.2">1  Build</text>
-  <rect x="56" y="188" width="218" height="96" rx="12" fill="#18211e" stroke="#2e3f38" stroke-width="1.2"/>
-  <g transform="translate(68, 198)">
-      <path d="M18 5.5L29 11.3V21.5L18 27.3 7 21.5V11.3Z" fill="#132520" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M7 11.3l11 5.8 11-5.8M18 17.1v10.2" fill="none" stroke="#34d399" stroke-width="1.9" stroke-linejoin="round"/>
-    </g>
-  <text x="112" y="214" font-size="16.5" font-weight="700" fill="#f4faf6">Build</text>
-  <text x="112" y="238" font-size="12.5" fill="#aec4ba">source revision to</text>
-  <text x="112" y="256" font-size="12.5" fill="#aec4ba">immutable artifact</text>
-</g>
-<g class="stage">
-  <rect x="334" y="148" width="242" height="150" rx="15" fill="#111715" stroke="#25342e" stroke-width="1.3"/>
-  <rect x="368" y="134" width="174" height="28" rx="8" fill="#0f1614" stroke="#25342e" stroke-width="1.15"/>
-  <text x="455" y="153" text-anchor="middle" font-size="14.5" font-weight="700" fill="#d8eae1" letter-spacing="0.2">2  Authorize</text>
-  <rect x="346" y="188" width="218" height="96" rx="12" fill="#18211e" stroke="#2e3f38" stroke-width="1.2"/>
-  <g transform="translate(358, 198)">
-      <rect x="8" y="5" width="20" height="25" rx="4" fill="#142030" stroke="#60a5fa" stroke-width="2"/>
-      <path d="M13 13h10M13 18h6" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
-      <path d="M13 23.5l3 2.5 5.5-5.5" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-  <text x="402" y="214" font-size="16.5" font-weight="700" fill="#f4faf6">Authorize</text>
-  <text x="402" y="238" font-size="12.5" fill="#aec4ba">explicit release decision:</text>
-  <text x="402" y="256" font-size="12.5" fill="#aec4ba">artifact + target</text>
-</g>
-<g class="stage">
-  <rect x="624" y="148" width="242" height="150" rx="15" fill="#111715" stroke="#25342e" stroke-width="1.3"/>
-  <rect x="670" y="134" width="150" height="28" rx="8" fill="#0f1614" stroke="#25342e" stroke-width="1.15"/>
-  <text x="745" y="153" text-anchor="middle" font-size="14.5" font-weight="700" fill="#d8eae1" letter-spacing="0.2">3  Deploy</text>
-  <rect x="636" y="188" width="218" height="96" rx="12" fill="#18211e" stroke="#2e3f38" stroke-width="1.2"/>
-  <g transform="translate(648, 198)">
-      <rect x="6" y="6" width="24" height="24" rx="6" fill="#132520" stroke="#34d399" stroke-width="2"/>
-      <path d="M18 25V12M13 17l5-5 5 5" fill="none" stroke="#34d399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-  <text x="692" y="214" font-size="16.5" font-weight="700" fill="#f4faf6">Deploy</text>
-  <text x="692" y="238" font-size="12.5" fill="#aec4ba">apply; record desired</text>
-  <text x="692" y="256" font-size="12.5" fill="#aec4ba">vs observed state</text>
-</g>
-<g class="stage">
-  <rect x="914" y="148" width="242" height="150" rx="15" fill="#111715" stroke="#25342e" stroke-width="1.3"/>
-  <rect x="966" y="134" width="138" height="28" rx="8" fill="#0f1614" stroke="#25342e" stroke-width="1.15"/>
-  <text x="1035" y="153" text-anchor="middle" font-size="14.5" font-weight="700" fill="#d8eae1" letter-spacing="0.2">4  Verify</text>
-  <rect x="926" y="188" width="218" height="96" rx="12" fill="#18211e" stroke="#2e3f38" stroke-width="1.2"/>
-  <g transform="translate(938, 198)">
-      <path d="M18 5.5L28.5 9.7v8c0 6.4-4.5 10.8-10.5 12.8C12 28.5 7.5 24.1 7.5 17.7v-8z" fill="#142030" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M13 18l3.3 3.3 6.4-6.6" fill="none" stroke="#93c5fd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-  <text x="982" y="214" font-size="16.5" font-weight="700" fill="#f4faf6">Verify</text>
-  <text x="982" y="238" font-size="12.5" fill="#aec4ba">observed revision +</text>
-  <text x="982" y="256" font-size="12.5" fill="#aec4ba">behavior vs expected</text>
-  <circle cx="1125" cy="208" r="9" fill="#34d399"/>
-  <path d="M 1121.4 208.2 l 2.6 2.6 l 5 -5.3" fill="none" stroke="#0b0f0e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<g class="stage">
-  <rect x="624" y="364" width="242" height="150" rx="15" fill="#111715" stroke="#594420" stroke-width="1.3"/>
-  <rect x="663" y="350" width="164" height="28" rx="8" fill="#0f1614" stroke="#25342e" stroke-width="1.15"/>
-  <text x="745" y="369" text-anchor="middle" font-size="14.5" font-weight="700" fill="#d8eae1" letter-spacing="0.2">5  Recover</text>
-  <rect x="636" y="404" width="218" height="96" rx="12" fill="#18211e" stroke="#2e3f38" stroke-width="1.2"/>
-  <g transform="translate(648, 414)">
-      <path d="M11 14.5A9 9 0 1 1 11.5 23" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round"/>
-      <path d="M10.5 9.5v5.5H16" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="18.5" cy="18.5" r="2.5" fill="#fbbf24"/>
-    </g>
-  <text x="692" y="430" font-size="16.5" font-weight="700" fill="#f4faf6">Recover</text>
-  <text x="692" y="454" font-size="12.5" fill="#aec4ba">idempotent rollback;</text>
-  <text x="692" y="472" font-size="12.5" fill="#aec4ba">check restored state</text>
-</g>
-  <path d="M 289 223 H 327" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-flow)"/>
-  <text x="310" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#89a498">&#8800;</text>
-  <path d="M 579 223 H 617" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-flow)"/>
-  <text x="600" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#89a498">&#8800;</text>
-  <path d="M 869 223 H 907" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-flow)"/>
-  <text x="890" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#89a498">&#8800;</text>
-  <path d="M 1035 301 V 325 Q 1035 334 1026 334 H 754 Q 745 334 745 343 V 347" fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow-fail)"/>
-  <text x="895" y="325" text-anchor="middle" font-size="12.2" font-weight="600" fill="#fb923c">rejected — evidence preserved</text>
-  <path d="M 620 439 H 173 Q 165 439 165 431 V 302" fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow-fail)"/>
-  <text x="393" y="430" text-anchor="middle" font-size="12.2" font-weight="600" fill="#fb923c">new revision: rebuild &amp; authorize separately</text>
-  <line x1="44" y1="534" x2="1156" y2="534" stroke="#25342e" stroke-width="1"/>
-  <text x="44" y="556" font-size="12" fill="#789288"><tspan font-weight="600" fill="#aec4ba">Trust boundaries (&#8800;):</tspan>  artifact identity &#8800; build identity  &#183;  authorization &#8800; successful publication</text>
-  <text x="166" y="574" font-size="12" fill="#789288">deployment progress &#8800; verified behavior  &#183;  attempted rollback &#8800; restored, verified state</text>
-  <text x="1156" y="574" text-anchor="end" font-size="11.2" fill="#789288">Sanitized &#183; Self-contained SVG</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.8 L7.4 4 L0 7.2 Z" fill="#8b949e"/></marker>
+    <marker id="fail" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.8 L7.4 4 L0 7.2 Z" fill="#d29922"/></marker>
+  </defs>
+  <rect width="960" height="300" fill="#0d1117"/>
+  <rect x="24" y="54" width="168" height="88" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="36" y="74" font-size="12.6" font-weight="600" fill="#e6edf3">1. Build</text>
+  <text x="36" y="94" font-size="10.4" fill="#9da7b3">source revision to</text>
+  <text x="36" y="110" font-size="10.4" fill="#9da7b3">immutable artifact</text>
+  <rect x="210" y="54" width="168" height="88" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="222" y="74" font-size="12.6" font-weight="600" fill="#e6edf3">2. Authorize</text>
+  <text x="222" y="94" font-size="10.4" fill="#9da7b3">release decision:</text>
+  <text x="222" y="110" font-size="10.4" fill="#9da7b3">artifact + target</text>
+  <rect x="396" y="54" width="168" height="88" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="408" y="74" font-size="12.6" font-weight="600" fill="#e6edf3">3. Deploy</text>
+  <text x="408" y="94" font-size="10.4" fill="#9da7b3">apply; record desired</text>
+  <text x="408" y="110" font-size="10.4" fill="#9da7b3">vs observed state</text>
+  <rect x="582" y="54" width="168" height="88" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="594" y="74" font-size="12.6" font-weight="600" fill="#e6edf3">4. Verify</text>
+  <text x="594" y="91" font-size="10.4" fill="#9da7b3">observed revision +</text>
+  <text x="594" y="106" font-size="10.4" fill="#9da7b3">service behavior vs</text>
+  <text x="594" y="121" font-size="10.4" fill="#9da7b3">expected outcome</text>
+  <rect x="768" y="54" width="168" height="88" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="780" y="74" font-size="12.6" font-weight="600" fill="#e6edf3">5. Recover</text>
+  <text x="780" y="94" font-size="10.4" fill="#9da7b3">idempotent rollback;</text>
+  <text x="780" y="110" font-size="10.4" fill="#9da7b3">verify restored state</text>
+  <path d="M 194 98 H 208" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 380 98 H 394" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 566 98 H 580" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 752 98 H 766" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 666 146 V 182 Q 666 190 674 190 H 844 Q 852 190 852 182 V 148" fill="none" stroke="#d29922" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#fail)"/>
+  <text x="759" y="211" text-anchor="middle" font-size="10.4" font-weight="600" fill="#d29922">rejected — evidence preserved</text>
+  <path d="M 900 146 V 244 Q 900 252 892 252 H 116 Q 108 252 108 244 V 148" fill="none" stroke="#d29922" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#fail)"/>
+  <text x="480" y="272" text-anchor="middle" font-size="10.4" font-weight="600" fill="#d29922">new revision: rebuild &amp; authorize separately</text>
 </svg>
