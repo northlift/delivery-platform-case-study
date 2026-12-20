@@ -1,50 +1,11 @@
 # Northlift delivery-platform case study
 
-**Revision 1 — 2026-12-20** · Maintainer: Northlift contributors · License: Apache-2.0 (see [`LICENSE`](LICENSE))
+Northlift is a privately operated, self-hosted software delivery platform serving several independently versioned internal applications. This case study explains why reliable delivery needs separate control points — build, release authorization, deployment, verification and recovery — so a failed rollout stays bounded and inspectable rather than becoming a narrative written after the fact. It is a qualitative, sanitized account containing no source code, credentials or operational data, and a methodological companion to the public [EvalGate](https://github.com/northlift/evalgate) project.
 
-> **Scope.** This case study describes **Northlift**, a privately operated, self-hosted software
-> delivery platform, in abstract and sanitized form. It is **not** a deployed public Northlift
-> distribution, **not** an offer of Northlift source code, configuration or access, and **not** an
-> independent security attestation. It contains no hostnames, addresses, domains, repository
-> identifiers, credentials, operational receipts, logs or agent conversations. The companion public
-> code artifact is [EvalGate](https://github.com/northlift/evalgate); the relationship is
-> methodological only.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/delivery-model-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/delivery-model-light.svg">
+  <img alt="Northlift delivery model: five numbered control points — Build, Authorize, Deploy, Verify and Recover. Solid arrows marked with trust boundaries connect the first four, with a green check on Verify for the promoted path; a dashed path labelled 'rejected — evidence preserved' runs from Verify to an idempotent Recover, then back to Build as 'new revision: rebuild and authorize separately'." src="assets/delivery-model-light.svg" width="880">
+</picture>
 
-Start with [`case-study.md`](case-study.md).
-
-## What this document is
-
-Northlift is a privately operated, self-hosted software delivery platform serving several
-independently versioned internal applications. This case study explains the engineering problem it
-solves — a build can succeed while the authorized release is wrong, a deployment can apply while the
-running revision is unverified, and a rollback can itself fail midway — and how separate control
-points for build, authorization, deployment, observation and recovery make failure classified,
-bounded, inspectable and recoverable.
-
-It is a companion to the public [EvalGate](https://github.com/northlift/evalgate) project: lessons
-from operating a private delivery platform shaped that open-source reference, but EvalGate is not a
-component extracted from Northlift and does not depend on it at runtime.
-
-## Links
-
-| Target | URL |
-|---|---|
-| This repository | https://github.com/northlift/delivery-platform-case-study |
-| Case study | https://github.com/northlift/delivery-platform-case-study/blob/main/case-study.md |
-| EvalGate project | https://github.com/northlift/evalgate |
-| EvalGate release referenced | https://github.com/northlift/evalgate/releases/tag/v0.1.8 |
-| EvalGate companion case study | https://github.com/northlift/evalgate/blob/main/docs/case-study-evalgate.md |
-
-## Files
-
-- [`case-study.md`](case-study.md) — the sanitized engineering case study.
-- [`README.md`](README.md) — this landing page.
-- [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) — Apache-2.0 license and attribution.
-- [`SECURITY.md`](SECURITY.md) — how to report a concern about accidentally included private information.
-- [`scripts/check-boundaries.sh`](scripts/check-boundaries.sh) — repository boundary scan, also run in CI.
-
-## Accuracy and corrections
-
-This is a qualitative, sanitized narrative, not an independent security attestation. If you find a
-factual error, please open an issue on this repository. If you believe something private was
-included, follow [`SECURITY.md`](SECURITY.md) and do not quote the detail publicly.
+**[Read the case study →](case-study.md)** · [EvalGate](https://github.com/northlift/evalgate) · [License](LICENSE) · [Security and privacy](SECURITY.md)

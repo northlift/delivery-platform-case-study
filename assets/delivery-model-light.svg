@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="368" viewBox="0 0 880 368" role="img" aria-labelledby="dt dd">
+  <title id="dt">Northlift delivery model</title>
+  <desc id="dd">Northlift delivery model. Four control points — Build, Authorize, Deploy and Verify — are connected by solid arrows, each marked with a not-equal sign as a trust boundary; Verify carries a green check for the promoted path. A dashed failure path labelled 'rejected — evidence preserved' runs from Verify to a fifth control point, Recover. From Recover a dashed return path labelled 'new revision: rebuild &amp; authorize separately' leads back to Build. Trust boundaries: artifact identity is not build identity; authorization is not successful publication; deployment progress is not verified behavior; attempted rollback is not a restored, verified state.</desc>
+  <defs>
+    <marker id="arrow-flow" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#57606a"/></marker>
+    <marker id="arrow-fail" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#9a6700"/></marker>
+    <style>
+      text{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+      .eyebrow{font-size:10.5px;font-weight:600;letter-spacing:1.1px;fill:#6e7781}
+      .legend{font-size:11px;fill:#57606a}
+      .card{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+      .badge{fill:#0969da}
+      .badge-t{font-size:12.5px;font-weight:700;fill:#ffffff}
+      .title{font-size:15px;font-weight:600;fill:#1f2328}
+      .desc{font-size:12px;fill:#57606a}
+      .neq{font-size:13px;font-weight:600;fill:#57606a}
+      .flow{fill:none;stroke:#57606a;stroke-width:1.6;stroke-linecap:round}
+      .fail{fill:none;stroke:#9a6700;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+      .lbl-fail{font-size:11.5px;font-weight:600;fill:#9a6700}
+      .foot{font-size:11px;fill:#57606a}
+    </style>
+  </defs>
+  <text class="eyebrow" x="24" y="26">NORTHLIFT · DELIVERY MODEL (SANITIZED)</text>
+  <line x1="616.9" y1="22" x2="636.9" y2="22" stroke="#57606a" stroke-width="1.6" stroke-linecap="round"/>
+  <text class="legend" x="642.9" y="25.5">promoted path</text>
+  <line class="fail" x1="739.1" y1="22" x2="759.1" y2="22"/>
+  <text class="legend" x="765.1" y="25.5">failure &amp; recovery</text>
+  <rect class="card" x="24" y="54" width="178" height="92" rx="10"/>
+    <circle class="badge" cx="46" cy="79" r="11"/>
+    <text class="badge-t" x="46" y="83.4" text-anchor="middle">1</text>
+    <text class="title" x="66" y="84">Build</text>
+    <text class="desc" x="40" y="110">source revision to</text>
+    <text class="desc" x="40" y="128">immutable artifact</text>
+  <rect class="card" x="242" y="54" width="178" height="92" rx="10"/>
+    <circle class="badge" cx="264" cy="79" r="11"/>
+    <text class="badge-t" x="264" y="83.4" text-anchor="middle">2</text>
+    <text class="title" x="284" y="84">Authorize</text>
+    <text class="desc" x="258" y="110">explicit release decision:</text>
+    <text class="desc" x="258" y="128">artifact + target</text>
+  <rect class="card" x="460" y="54" width="178" height="92" rx="10"/>
+    <circle class="badge" cx="482" cy="79" r="11"/>
+    <text class="badge-t" x="482" y="83.4" text-anchor="middle">3</text>
+    <text class="title" x="502" y="84">Deploy</text>
+    <text class="desc" x="476" y="110">apply; record desired</text>
+    <text class="desc" x="476" y="128">vs observed state</text>
+  <rect class="card" x="678" y="54" width="178" height="92" rx="10"/>
+    <circle class="badge" cx="700" cy="79" r="11"/>
+    <text class="badge-t" x="700" y="83.4" text-anchor="middle">4</text>
+    <text class="title" x="720" y="84">Verify</text>
+    <text class="desc" x="694" y="110">observed revision +</text>
+    <text class="desc" x="694" y="128">behavior vs expected</text>
+    <circle cx="835" cy="79" r="8.5" fill="#1a7f37"/>
+    <path d="M 831.4 79.2 l 2.4 2.5 l 4.8 -5.1" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="card" x="460" y="206" width="178" height="92" rx="10"/>
+    <circle class="badge" cx="482" cy="231" r="11"/>
+    <text class="badge-t" x="482" y="235.4" text-anchor="middle">5</text>
+    <text class="title" x="502" y="236">Recover</text>
+    <text class="desc" x="476" y="262">idempotent rollback;</text>
+    <text class="desc" x="476" y="280">check restored state</text>
+  <path class="flow" d="M 207 100 H 234" marker-end="url(#arrow-flow)"/>
+  <text class="neq" x="222" y="87" text-anchor="middle">≠</text>
+  <path class="flow" d="M 425 100 H 452" marker-end="url(#arrow-flow)"/>
+  <text class="neq" x="440" y="87" text-anchor="middle">≠</text>
+  <path class="flow" d="M 643 100 H 670" marker-end="url(#arrow-flow)"/>
+  <text class="neq" x="658" y="87" text-anchor="middle">≠</text>
+  <path class="fail" d="M 767 150 V 172 Q 767 180 759 180 H 557 Q 549 180 549 188 V 200" marker-end="url(#arrow-fail)"/>
+  <text class="lbl-fail" x="658" y="170" text-anchor="middle">rejected — evidence preserved</text>
+  <path class="fail" d="M 457 252 H 121 Q 113 252 113 244 V 152" marker-end="url(#arrow-fail)"/>
+  <text class="lbl-fail" x="294" y="243" text-anchor="middle">new revision: rebuild &amp; authorize separately</text>
+  <line x1="24" y1="316" x2="856" y2="316" stroke="#d0d7de" stroke-width="1"/>
+  <text class="foot" x="24" y="336"><tspan font-weight="600">Trust boundaries (≠):</tspan>  artifact identity ≠ build identity  ·  authorization ≠ successful publication</text>
+  <text class="foot" x="144.6828125" y="352">deployment progress ≠ verified behavior  ·  attempted rollback ≠ restored, verified state</text>
+</svg>
